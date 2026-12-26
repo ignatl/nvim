@@ -75,11 +75,12 @@ check depends on is in data-model.md.
 
 ```text
 .githooks/
-└── pre-commit           # Blocks a commit when the page doesn't match the keymap files
+└── pre-commit           # Blocks a commit when the page doesn't match the keymap files or tests/key_hints.lua fails
 docs/
 └── keymaps.html         # The cheatsheet
 ```
 
 **Structure Decision**: `docs/` keeps the page apart from the files Neovim loads. The hook was requested
 on 2026-12-27, after the first version of this plan. It is in the repo so that it is versioned, and each
-clone turns it on once (see quickstart.md). It only checks the page and never edits it.
+clone turns it on once (see quickstart.md). It checks the page and never edits it.
+It also runs `tests/key_hints.lua` (see section 3.3 of `specs/001-nvim-settings/spec.md`).

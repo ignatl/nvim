@@ -13,6 +13,8 @@ Expected: exit code 0 and no problems printed. For each file type in section 4.1
 - no hidden key from [data-model.md](data-model.md) is listed
 - `])` and `]}` are listed in normal mode
 - every `]` and `[` entry in normal, visual and operator-pending mode has a label in words
+- in SQL files, `]]`, `[[`, `][`, `[]`, `]}` and `[{` name `BEGIN`, `END` or `CREATE` statements in normal and visual
+  mode, and no other file type shows these labels
 
 Then check that the config starts without errors:
 
