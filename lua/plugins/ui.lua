@@ -67,8 +67,8 @@ require("tiny-cmdline").setup({
     on_reposition = require("tiny-cmdline").adapters.blink,
 })
 
--- SQL files map ]} and [{ to something else
-local function brace_label(sql, other)
+-- SQL files map ]}, [{, ]], [[, ][ and [] to something else
+local function sql_label(sql, other)
     return function()
         return vim.bo.filetype == "sql" and sql or other
     end
@@ -90,8 +90,8 @@ require("which-key").setup({
 
         { "])", desc = "Next unmatched )" },
         { "[(", desc = "Previous unmatched (" },
-        { "]}", desc = brace_label("Next CREATE statement", "Next unmatched }") },
-        { "[{", desc = brace_label("Previous CREATE statement", "Previous unmatched {") },
+        { "]}", desc = sql_label("Next CREATE statement", "Next unmatched }") },
+        { "[{", desc = sql_label("Previous CREATE statement", "Previous unmatched {") },
 
         -- Neovim describes these with command names, such as :cnext
         { "]a", desc = "Next file in the argument list" },
@@ -131,10 +131,10 @@ require("which-key").setup({
         {
             real = true,
             mode = { "n", "x", "o" },
-            { "]]", desc = "Next section or function" },
-            { "[[", desc = "Previous section or function" },
-            { "][", desc = "Next end of section or function" },
-            { "[]", desc = "Previous end of section or function" },
+            { "]]", desc = sql_label("Next BEGIN", "Next section or function") },
+            { "[[", desc = sql_label("Previous BEGIN", "Previous section or function") },
+            { "][", desc = sql_label("Next END", "Next end of section or function") },
+            { "[]", desc = sql_label("Previous END", "Previous end of section or function") },
             { ']"', desc = "Next comment" },
             { '["', desc = "Previous comment" },
         },

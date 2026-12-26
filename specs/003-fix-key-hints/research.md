@@ -36,7 +36,8 @@ config loads, so this needs extra code for keys that are of no use in the file e
 - `hidden = true` removes an entry.
 - `desc` replaces the label, including one that comes from a mapping.
 - `real = true` shows the entry only when the mapping exists in the current file.
-- `desc` can be a function. It is used for `]}` and `[{`, which jump between `CREATE` statements in SQL files.
+- `desc` can be a function. It is used for the keys that SQL files map to something else: `]}` and `[{` jump between
+  `CREATE` statements, `]]` and `[[` between `BEGIN`s, `][` and `[]` between `END`s.
 
 **Rationale**: No new code path and no keymap change. A prototype was run on 23 file types: no entry was left
 without a label in words, and `]]` labels didn't appear in file types without that mapping.
@@ -47,14 +48,16 @@ without a label in words, and `]]` labels didn't appear in file types without th
 - Setting the mappings again with a better `desc`: changes keymaps, which FR-006 rules out.
 - The `replace.desc` option: rewrites text by pattern in every popup, so a rule for `:next` could change other labels.
 
-## One label for `]]` in all file types
+## Labels for `]]` per file type
 
-**Decision**: "Next section or function".
+**Decision**: "Next BEGIN" in SQL files, "Next section or function" in all others. `[[`, `][` and `[]` follow the same
+rule, with "END" for `][` and `[]`.
 
-**Rationale**: `]]` goes to a heading in Markdown, a class or function in Python, a function in Vim script and a `BEGIN`
-in SQL. One label covers them, only loosely for SQL.
+**Rationale**: `]]` goes to a heading in Markdown, a class or function in Python, a function in Vim script. One
+label covers them. In SQL it goes to a `BEGIN`, which is neither, and the function for `]}` and `[{` already picks a
+label for SQL files.
 
-**Alternatives considered**: A label per file type. More code for a small gain.
+**Alternatives considered**: A label for every file type. More code for a small gain.
 
 ## Test
 

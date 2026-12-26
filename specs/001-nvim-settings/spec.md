@@ -314,6 +314,7 @@ The **snacks.nvim** picker.
 - Every keymap in this config has a `desc`
 - Keys that never work in a normal file are hidden: `](`, `]{`, `]<`, `[<` don't exist in Neovim, and `zf`, `zd`, `zD`, `zE` fail because folds come from Treesitter (1.5)
 - Every `]` and `[` key has a label in words, not a command name like `:cnext`
+    - In SQL files the labels name what the keys jump to there: `BEGIN`, `END` and `CREATE` statements
 - A key with nothing to act on at the moment stays listed, and Neovim's own message says why nothing happened
 - `tests/key_hints.lua` checks the popup entries in every file type from 4.1
     - The pre-commit hook runs it when `nvim-pack-lock.json`, `lua/plugins/ui.lua` or the test itself is staged, and blocks the commit if it fails
@@ -326,6 +327,7 @@ The **snacks.nvim** picker.
 - Put the cursor inside `f(a, b)`, press `]` and wait: `)` is listed and `(` isn't. `)` goes to the closing bracket
 - Press `z` and wait: `f`, `d`, `D` and `E` aren't listed
 - Press `]` and wait: `b` says "Next buffer"
+- In a SQL file, press `]` and wait: `]` says "Next BEGIN", `[` says "Next END" and `}` says "Next CREATE statement"
 - With an empty quickfix list, press `]`, wait, then `q`: "E42: No Errors" appears
 - `nvim --headless -i NONE +'luafile tests/key_hints.lua'` in the config folder: no output
 

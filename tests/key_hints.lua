@@ -36,6 +36,16 @@ local dead = {
     o = {},
 }
 
+-- These keys jump to something else in SQL files
+local sql_labels = {
+    ["]]"] = "Next BEGIN",
+    ["[["] = "Previous BEGIN",
+    ["]["] = "Next END",
+    ["[]"] = "Previous END",
+    ["]}"] = "Next CREATE statement",
+    ["[{"] = "Previous CREATE statement",
+}
+
 local function entries(mode)
     local found = {}
     require("which-key.buf").get({ mode = mode, update = true }).tree:walk(function(node)
@@ -70,6 +80,15 @@ local function run()
             if mode == "n" then
                 check(found["])"], filetype, mode, "]) is missing")
                 check(found["]}"], filetype, mode, "]} is missing")
+            end
+            for key, label in pairs(sql_labels) do
+                local actual = found[key] and found[key].desc
+                -- SQL files don't map them in operator-pending mode
+                if filetype == "sql" and mode ~= "o" then
+                    check(actual == label, filetype, mode, key, "should say", label, "but says", tostring(actual))
+                else
+                    check(actual ~= label, filetype, mode, key, "has the SQL label:", label)
+                end
             end
             for key, node in pairs(found) do
                 if key:find("^[%[%]].") then

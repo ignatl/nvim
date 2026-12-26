@@ -55,8 +55,8 @@ Rules:
 
 | Next | Previous | Label after "Next" / "Previous" | Modes |
 |------|----------|---------------------------------|-------|
-| `]]` | `[[` | section or function | normal, visual, operator-pending |
-| `][` | `[]` | end of section or function | normal, visual, operator-pending |
+| `]]` | `[[` | section or function, in SQL files: BEGIN | normal, visual, operator-pending |
+| `][` | `[]` | end of section or function, in SQL files: END | normal, visual, operator-pending |
 | `]"` | `["` | comment | normal, visual, operator-pending |
 | `]m` | `[m` | method start | visual, operator-pending |
 | `]M` | `[M` | method end | visual, operator-pending |
