@@ -44,7 +44,13 @@ live elsewhere are listed in [research.md](research.md) and compared by eye.
 | VI. No Silent Data Loss | Pass. Nothing runs in the editor |
 | VII. Respect the Project's Style | Pass. No Python and no format-on-save change |
 
-**After Phase 1**: same result, no exceptions needed.
+**After Phase 1**: same result for the principles, with one exception in the Development Workflow.
+
+**Exception**: `stylua --check .` must pass before a change is done, but it fails on 7 config files:
+`keymaps.lua` in `lua/config/` and `lua/plugins/`, `syntax.lua`, `ui.lua` and `completion.lua` in
+`lua/plugins/`, `tabline.lua` and `git.lua` in `lua/utils/`. They failed before this feature.
+Reformatting them has nothing to do with the page, so this feature leaves them alone and holds only
+`check.lua` to the check.
 
 ## Project Structure
 
@@ -68,8 +74,12 @@ check depends on is in data-model.md.
 ### Source Code (repository root)
 
 ```text
+.githooks/
+└── pre-commit           # Blocks a commit when the page doesn't match the keymap files
 docs/
-└── keymaps.html         # New, the only file this feature adds outside specs/
+└── keymaps.html         # The cheatsheet
 ```
 
-**Structure Decision**: `docs/` keeps the page apart from the files Neovim loads.
+**Structure Decision**: `docs/` keeps the page apart from the files Neovim loads. The hook was requested
+on 2026-12-27, after the first version of this plan. It is in the repo so that it is versioned, and each
+clone turns it on once (see quickstart.md). It only checks the page and never edits it.

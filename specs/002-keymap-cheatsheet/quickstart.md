@@ -45,3 +45,20 @@ nvim --headless +qa
 ```
 
 Expected: neither command prints an error.
+
+## 6 The pre-commit hook
+
+Turn it on once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+To check it, change a `desc` in `lua/plugins/keymaps.lua`, stage the file and run:
+
+```sh
+git hook run pre-commit
+```
+
+Expected: a `missing:` line for that key and `Commit blocked: update docs/keymaps.html and stage it`.
+Then undo the change and unstage the file: the same command prints nothing.

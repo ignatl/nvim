@@ -75,3 +75,8 @@ None in the page itself. T006 can be split by plugin UI, since each is checked s
 1. T001 to T004 give a usable page (MVP).
 2. T005 and T006 add the plugin UIs.
 3. T007 checks the whole page.
+
+## Phase 6: Convergence
+
+- [X] T008 CRITICAL: Record in the Constitution Check of `specs/002-keymap-cheatsheet/plan.md` that `stylua --check .` fails on 7 config files that failed before this feature, that this feature leaves them alone because reformatting them is unrelated to the page, and that only `check.lua` is held to the check. Correct the "no exceptions needed" line per Constitution: Development Workflow and Governance (contradicts)
+- [X] T009 Document `.githooks/pre-commit`, requested on 2026-12-27: add it to the source tree in `specs/002-keymap-cheatsheet/plan.md`, correct the "only file this feature adds outside specs/" comment, and add the `git config core.hooksPath .githooks` step and a check of the hook to `specs/002-keymap-cheatsheet/quickstart.md` per plan: Structure Decision (unrequested)
