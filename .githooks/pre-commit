@@ -1,0 +1,14 @@
+#!/bin/sh
+# Blocks a commit when docs/keymaps.html doesn't match the keymap files
+# Turn on once per clone: git config core.hooksPath .githooks
+git diff --cached --quiet -- lua/config/keymaps.lua lua/plugins/keymaps.lua docs/keymaps.html && exit 0
+
+# Check what is being committed, the working tree may have other changes
+staged=$(mktemp -d) || exit 1
+trap 'rm -rf "$staged"' EXIT
+git checkout-index --all --prefix="$staged/" || exit 1
+
+if ! (cd "$staged" && nvim -l specs/002-keymap-cheatsheet/check.lua); then
+    echo "Commit blocked: update docs/keymaps.html and stage it" >&2
+    exit 1
+fi

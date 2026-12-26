@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Neovim keymaps</title>
+<style>
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#fdf6e3, #001a22);
+    --ink: light-dark(#073642, #d5dfdf);
+    --soft: light-dark(#52666d, #93a7a9);
+    --line: light-dark(#ddd6c1, #12404d);
+    --key: light-dark(#eee8d5, #073642);
+    --accent: light-dark(#8a6500, #e0b020);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+header { margin-bottom: 20px; }
+h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.1; }
+h2 { margin: 0 0 4px; font-size: 16px; color: var(--accent); }
+p { margin: 0 0 6px; color: var(--soft); }
+main { columns: 400px; column-gap: 32px; }
+section { margin-bottom: 24px; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 2px 8px 2px 0; text-align: left; font-size: 12px; font-weight: 400; color: var(--soft); }
+td { padding: 4px 8px 4px 0; border-top: 1px solid var(--line); vertical-align: top; }
+th:nth-child(1) { width: 30%; }
+th:nth-child(2) { width: 22%; }
+td:nth-child(2) { color: var(--soft); }
+kbd { padding: 1px 5px; border-radius: 4px; background: var(--key); font: 13px ui-monospace, Menlo, monospace; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+<h1>Neovim keymaps</h1>
+<p><kbd>&lt;leader&gt;</kbd> is Space. <kbd>&lt;C-x&gt;</kbd> is Ctrl+x, <kbd>&lt;CR&gt;</kbd> is Enter, <kbd>&lt;BS&gt;</kbd> is Backspace.</p>
+</header>
+<main>
+
+<section>
+<h2>Editing</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>&lt;Esc&gt;</kbd></td><td>normal</td><td>Clear search highlighting</td></tr>
+<tr><td><kbd>x</kbd></td><td>normal</td><td>Delete character without copying</td></tr>
+<tr><td><kbd>&lt;leader&gt;d</kbd></td><td>normal, visual</td><td>Delete without copying</td></tr>
+<tr><td><kbd>&lt;leader&gt;p</kbd></td><td>normal, visual</td><td>Paste last yanked text</td></tr>
+<tr><td><kbd>&lt;leader&gt;o</kbd></td><td>normal</td><td>Open line below without comment</td></tr>
+<tr><td><kbd>&lt;leader&gt;O</kbd></td><td>normal</td><td>Open line above without comment</td></tr>
+<tr><td><kbd>u</kbd></td><td>normal</td><td>Undo, including a reload from disk</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Windows and buffers</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>&lt;C-h&gt;</kbd></td><td>normal</td><td>Go to left window</td></tr>
+<tr><td><kbd>&lt;C-j&gt;</kbd></td><td>normal</td><td>Go to window below</td></tr>
+<tr><td><kbd>&lt;C-k&gt;</kbd></td><td>normal</td><td>Go to window above</td></tr>
+<tr><td><kbd>&lt;C-l&gt;</kbd></td><td>normal</td><td>Go to right window</td></tr>
+<tr><td><kbd>]b</kbd></td><td>normal</td><td>Next buffer</td></tr>
+<tr><td><kbd>[b</kbd></td><td>normal</td><td>Previous buffer</td></tr>
+<tr><td><kbd>&lt;leader&gt;bd</kbd></td><td>normal</td><td>Close buffer, keep windows</td></tr>
+<tr><td><kbd>&lt;leader&gt;bh</kbd></td><td>normal</td><td>Close hidden buffers</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Find</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>&lt;leader&gt;e</kbd></td><td>normal</td><td>File explorer</td></tr>
+<tr><td><kbd>&lt;leader&gt;ff</kbd></td><td>normal</td><td>Find files</td></tr>
+<tr><td><kbd>&lt;leader&gt;fg</kbd></td><td>normal</td><td>Live grep</td></tr>
+<tr><td><kbd>&lt;leader&gt;fr</kbd></td><td>normal</td><td>Reopen last picker</td></tr>
+<tr><td><kbd>&lt;leader&gt;fb</kbd></td><td>normal</td><td>List open buffers</td></tr>
+<tr><td><kbd>&lt;leader&gt;fd</kbd></td><td>normal</td><td>List diagnostics</td></tr>
+<tr><td><kbd>&lt;leader&gt;fh</kbd></td><td>normal</td><td>List git hunks</td></tr>
+<tr><td><kbd>&lt;leader&gt;ft</kbd></td><td>normal</td><td>List TODO comments</td></tr>
+<tr><td><kbd>&lt;leader&gt;fk</kbd></td><td>normal</td><td>List keymaps</td></tr>
+<tr><td><kbd>&lt;leader&gt;fn</kbd></td><td>normal</td><td>Notification history</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Code</h2>
+<p>Most of these need a language server. Without one, gd and gD are Vim's own search for the word in the file.</p>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>gd</kbd></td><td>normal</td><td>Go to definition</td></tr>
+<tr><td><kbd>gD</kbd></td><td>normal</td><td>Go to declaration</td></tr>
+<tr><td><kbd>grr</kbd></td><td>normal</td><td>List references</td></tr>
+<tr><td><kbd>grt</kbd></td><td>normal</td><td>Go to type definition</td></tr>
+<tr><td><kbd>gri</kbd></td><td>normal</td><td>Go to implementation</td></tr>
+<tr><td><kbd>grc</kbd></td><td>normal</td><td>List callers</td></tr>
+<tr><td><kbd>gO</kbd></td><td>normal</td><td>List functions and classes in the file</td></tr>
+<tr><td><kbd>&lt;C-o&gt;</kbd></td><td>normal</td><td>Go back after a jump</td></tr>
+<tr><td><kbd>]w</kbd></td><td>normal</td><td>Next occurrence</td></tr>
+<tr><td><kbd>[w</kbd></td><td>normal</td><td>Previous occurrence</td></tr>
+<tr><td><kbd>]]</kbd></td><td>normal</td><td>Next function or class in Python</td></tr>
+<tr><td><kbd>[[</kbd></td><td>normal</td><td>Previous function or class in Python</td></tr>
+<tr><td><kbd>K</kbd></td><td>normal</td><td>Docs under the cursor</td></tr>
+<tr><td><kbd>&lt;C-s&gt;</kbd></td><td>insert</td><td>Function parameters</td></tr>
+<tr><td><kbd>]d</kbd></td><td>normal</td><td>Next problem, shown in a float</td></tr>
+<tr><td><kbd>[d</kbd></td><td>normal</td><td>Previous problem, shown in a float</td></tr>
+<tr><td><kbd>&lt;C-w&gt;d</kbd></td><td>normal</td><td>Show the full problem message</td></tr>
+<tr><td><kbd>gra</kbd></td><td>normal, visual</td><td>Code actions</td></tr>
+<tr><td><kbd>grn</kbd></td><td>normal</td><td>Rename a symbol everywhere</td></tr>
+<tr><td><kbd>&lt;leader&gt;ci</kbd></td><td>normal</td><td>Sort imports</td></tr>
+<tr><td><kbd>&lt;leader&gt;cf</kbd></td><td>normal, visual</td><td>Format file or selection</td></tr>
+<tr><td><kbd>&lt;leader&gt;cl</kbd></td><td>normal</td><td>Show LSP info</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Git</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>]c</kbd></td><td>normal</td><td>Next hunk</td></tr>
+<tr><td><kbd>[c</kbd></td><td>normal</td><td>Previous hunk</td></tr>
+<tr><td><kbd>&lt;leader&gt;gp</kbd></td><td>normal</td><td>Show old version of the hunk</td></tr>
+<tr><td><kbd>&lt;leader&gt;gh</kbd></td><td>normal</td><td>Stage or unstage hunk</td></tr>
+<tr><td><kbd>&lt;leader&gt;gh</kbd></td><td>visual</td><td>Stage or unstage selected lines</td></tr>
+<tr><td><kbd>&lt;leader&gt;gr</kbd></td><td>normal</td><td>Discard hunk</td></tr>
+<tr><td><kbd>&lt;leader&gt;gr</kbd></td><td>visual</td><td>Discard selected lines</td></tr>
+<tr><td><kbd>&lt;leader&gt;gs</kbd></td><td>normal</td><td>Stage or unstage file</td></tr>
+<tr><td><kbd>&lt;leader&gt;gb</kbd></td><td>normal</td><td>Blame line</td></tr>
+<tr><td><kbd>&lt;leader&gt;gB</kbd></td><td>normal</td><td>Blame file</td></tr>
+<tr><td><kbd>&lt;leader&gt;go</kbd></td><td>normal</td><td>Open file at the commit of this line</td></tr>
+<tr><td><kbd>&lt;leader&gt;gd</kbd></td><td>normal</td><td>Diff uncommitted changes</td></tr>
+<tr><td><kbd>&lt;leader&gt;gm</kbd></td><td>normal</td><td>Diff against the main branch</td></tr>
+<tr><td><kbd>&lt;leader&gt;gf</kbd></td><td>normal</td><td>File history</td></tr>
+<tr><td><kbd>&lt;leader&gt;gl</kbd></td><td>normal</td><td>Repo history</td></tr>
+<tr><td><kbd>&lt;leader&gt;gg</kbd></td><td>normal</td><td>Open lazygit</td></tr>
+<tr><td><kbd>&lt;leader&gt;gy</kbd></td><td>normal, visual</td><td>Copy link to the line or selection</td></tr>
+<tr><td><kbd>&lt;leader&gt;gx</kbd></td><td>normal, visual</td><td>Open line or selection in the browser</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Copy for agent</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>&lt;leader&gt;yf</kbd></td><td>normal, visual</td><td>Copy path from the project root</td></tr>
+<tr><td><kbd>&lt;leader&gt;yp</kbd></td><td>normal, visual</td><td>Copy absolute path</td></tr>
+<tr><td><kbd>&lt;leader&gt;yc</kbd></td><td>visual</td><td>Copy code block</td></tr>
+<tr><td><kbd>&lt;leader&gt;yd</kbd></td><td>normal</td><td>Copy problems on the line</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Folds and messages</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>zc</kbd></td><td>normal</td><td>Close fold</td></tr>
+<tr><td><kbd>zo</kbd></td><td>normal</td><td>Open fold</td></tr>
+<tr><td><kbd>zM</kbd></td><td>normal</td><td>Close all folds</td></tr>
+<tr><td><kbd>zR</kbd></td><td>normal</td><td>Open all folds</td></tr>
+<tr><td><kbd>&lt;CR&gt;</kbd></td><td>normal</td><td>Move expanded command output into the pager</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Completion menu</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>&lt;Tab&gt;</kbd></td><td>insert</td><td>Accept the selected item, or go to the next snippet placeholder</td></tr>
+<tr><td><kbd>&lt;Tab&gt;</kbd></td><td>command</td><td>Accept the selected or first item, or open the menu</td></tr>
+<tr><td><kbd>&lt;C-n&gt;</kbd></td><td>insert, command</td><td>Next item, or open the menu</td></tr>
+<tr><td><kbd>&lt;C-p&gt;</kbd></td><td>insert, command</td><td>Previous item</td></tr>
+<tr><td><kbd>&lt;C-e&gt;</kbd></td><td>insert, command</td><td>Close the menu</td></tr>
+<tr><td><kbd>&lt;CR&gt;</kbd></td><td>insert</td><td>New line, never accepts an item</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Pairs</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>(</kbd> <kbd>[</kbd> <kbd>{</kbd> <kbd>"</kbd> <kbd>'</kbd> <kbd>`</kbd></td><td>insert</td><td>Add the closing half too</td></tr>
+<tr><td><kbd>)</kbd> <kbd>]</kbd> <kbd>}</kbd></td><td>insert</td><td>Move over an existing closing bracket</td></tr>
+<tr><td><kbd>&lt;BS&gt;</kbd></td><td>insert</td><td>Delete both halves of an empty pair</td></tr>
+<tr><td><kbd>&lt;CR&gt;</kbd></td><td>insert</td><td>Put the closing bracket on its own line</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>File explorer</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>&lt;CR&gt;</kbd></td><td>normal</td><td>Open the file or directory</td></tr>
+<tr><td><kbd>-</kbd></td><td>normal</td><td>Go to the parent directory</td></tr>
+<tr><td><kbd>q</kbd></td><td>normal</td><td>Close the explorer</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Diff view</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>]c</kbd></td><td>normal</td><td>Next hunk</td></tr>
+<tr><td><kbd>[c</kbd></td><td>normal</td><td>Previous hunk</td></tr>
+<tr><td><kbd>]f</kbd></td><td>normal</td><td>Next file</td></tr>
+<tr><td><kbd>[f</kbd></td><td>normal</td><td>Previous file</td></tr>
+<tr><td><kbd>&lt;leader&gt;gh</kbd></td><td>normal</td><td>Stage hunk</td></tr>
+<tr><td><kbd>&lt;leader&gt;gu</kbd></td><td>normal</td><td>Unstage hunk</td></tr>
+<tr><td><kbd>&lt;leader&gt;gr</kbd></td><td>normal</td><td>Discard hunk</td></tr>
+<tr><td><kbd>-</kbd></td><td>normal</td><td>Stage or unstage file</td></tr>
+<tr><td><kbd>&lt;leader&gt;ge</kbd></td><td>normal</td><td>Show or hide the file tree</td></tr>
+<tr><td><kbd>gc</kbd></td><td>normal</td><td>Show or hide unchanged code</td></tr>
+<tr><td><kbd>g?</kbd></td><td>normal</td><td>Help</td></tr>
+<tr><td><kbd>q</kbd></td><td>normal</td><td>Close the diff view</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Lazygit</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>e</kbd></td><td>terminal</td><td>Open the file in the window lazygit was started from</td></tr>
+<tr><td><kbd>&lt;Esc&gt;</kbd></td><td>terminal</td><td>Go back inside lazygit</td></tr>
+<tr><td><kbd>q</kbd></td><td>terminal</td><td>Close lazygit</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Terminal</h2>
+<table>
+<thead><tr><th>Key</th><th>Mode</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>&lt;Esc&gt;&lt;Esc&gt;</kbd></td><td>terminal</td><td>Leave terminal mode</td></tr>
+</tbody>
+</table>
+</section>
+
+</main>
+</body>
+</html>
