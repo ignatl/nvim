@@ -64,6 +64,13 @@ require("tiny-cmdline").setup({
     on_reposition = require("tiny-cmdline").adapters.blink,
 })
 
+-- SQL files map ]} and [{ to something else
+local function brace_label(sql, other)
+    return function()
+        return vim.bo.filetype == "sql" and sql or other
+    end
+end
+
 require("which-key").setup({
     spec = {
         { "<leader>f", group = "find" },
@@ -72,5 +79,71 @@ require("which-key").setup({
         { "<leader>g", group = "git", mode = { "n", "x" } },
         { "<leader>y", group = "copy for agent", mode = { "n", "x" } },
         { "gr", group = "LSP" },
+
+        -- which-key lists these, but Neovim has no such keys
+        { hidden = true, { "](" }, { "]{" }, { "]<" }, { "[<" } },
+        -- These fail with foldmethod "expr"
+        { hidden = true, { "zf", mode = { "n", "x" } }, { "zd" }, { "zD" }, { "zE" } },
+
+        { "])", desc = "Next unmatched )" },
+        { "[(", desc = "Previous unmatched (" },
+        { "]}", desc = brace_label("Next CREATE statement", "Next unmatched }") },
+        { "[{", desc = brace_label("Previous CREATE statement", "Previous unmatched {") },
+
+        -- Neovim describes these with command names, such as :cnext
+        { "]a", desc = "Next file in the argument list" },
+        { "[a", desc = "Previous file in the argument list" },
+        { "]A", desc = "Last file in the argument list" },
+        { "[A", desc = "First file in the argument list" },
+        { "]b", desc = "Next buffer" },
+        { "[b", desc = "Previous buffer" },
+        { "]B", desc = "Last buffer" },
+        { "[B", desc = "First buffer" },
+        { "]l", desc = "Next location list item" },
+        { "[l", desc = "Previous location list item" },
+        { "]L", desc = "Last location list item" },
+        { "[L", desc = "First location list item" },
+        { "]q", desc = "Next quickfix item" },
+        { "[q", desc = "Previous quickfix item" },
+        { "]Q", desc = "Last quickfix item" },
+        { "[Q", desc = "First quickfix item" },
+        { "]t", desc = "Next matching tag" },
+        { "[t", desc = "Previous matching tag" },
+        { "]T", desc = "Last matching tag" },
+        { "[T", desc = "First matching tag" },
+        { "]<C-l>", desc = "Next file in the location list" },
+        { "[<C-l>", desc = "Previous file in the location list" },
+        { "]<C-q>", desc = "Next file in the quickfix list" },
+        { "[<C-q>", desc = "Previous file in the quickfix list" },
+        { "]<C-t>", desc = "Next matching tag in the preview window" },
+        { "[<C-t>", desc = "Previous matching tag in the preview window" },
+
+        {
+            mode = { "x", "o" },
+            { "]%", desc = "Next unmatched group" },
+            { "[%", desc = "Previous unmatched group" },
+        },
+
+        -- Only some file types map these, real hides them in the others
+        {
+            real = true,
+            mode = { "n", "x", "o" },
+            { "]]", desc = "Next section or function" },
+            { "[[", desc = "Previous section or function" },
+            { "][", desc = "Next end of section or function" },
+            { "[]", desc = "Previous end of section or function" },
+            { ']"', desc = "Next comment" },
+            { '["', desc = "Previous comment" },
+        },
+        {
+            real = true,
+            mode = { "x", "o" },
+            { "]m", desc = "Next method start" },
+            { "[m", desc = "Previous method start" },
+            { "]M", desc = "Next method end" },
+            { "[M", desc = "Previous method end" },
+            { "]}", desc = "Next CREATE statement" },
+            { "[{", desc = "Previous CREATE statement" },
+        },
     },
 })

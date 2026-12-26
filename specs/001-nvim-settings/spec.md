@@ -312,11 +312,20 @@ The **snacks.nvim** picker.
 - **which-key.nvim** shows a popup with the possible next keys after I pause on a prefix
 - Name the groups: `<leader>f` is "find", `<leader>b` is "buffers"
 - Every keymap in this config has a `desc`
+- Keys that never work in a normal file are hidden: `](`, `]{`, `]<`, `[<` don't exist in Neovim, and `zf`, `zd`, `zD`, `zE` fail because folds come from Treesitter (1.5)
+- Every `]` and `[` key has a label in words, not a command name like `:cnext`
+- A key with nothing to act on at the moment stays listed, and Neovim's own message says why nothing happened
+- `tests/key_hints.lua` checks the popup entries in every file type from 4.1
 
 **Try it:**
 - Press `<leader>` and wait: a popup lists the next keys with descriptions
 - Press `<leader>f` and wait: the picker keys from 3.1 are listed
 - `<leader>fk`, type `window`: the `<C-h>`–`<C-l>` keymaps are in the list
+- Put the cursor inside `f(a, b)`, press `]` and wait: `)` is listed and `(` isn't. `)` goes to the closing bracket
+- Press `z` and wait: `f`, `d`, `D` and `E` aren't listed
+- Press `]` and wait: `b` says "Next buffer"
+- With an empty quickfix list, press `]`, wait, then `q`: "E42: No Errors" appears
+- `nvim --headless -i NONE +'luafile tests/key_hints.lua'` in the config folder: no output
 
 ## 4 Syntax
 
