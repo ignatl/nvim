@@ -26,7 +26,7 @@
 ### 0.4 Git
 
 - The config folder is a git repository.
-- .gitignore lists nvim-pack-lock.json.
+- `nvim-pack-lock.json` is committed, so plugin updates show up in git.
 
 ## 1 Foundation
 
@@ -316,6 +316,8 @@ The **snacks.nvim** picker.
 - Every `]` and `[` key has a label in words, not a command name like `:cnext`
 - A key with nothing to act on at the moment stays listed, and Neovim's own message says why nothing happened
 - `tests/key_hints.lua` checks the popup entries in every file type from 4.1
+    - The pre-commit hook runs it when `nvim-pack-lock.json`, `lua/plugins/ui.lua` or the test itself is staged, and blocks the commit if it fails
+    - I run it by hand after updating Neovim itself, because that changes no file in the repo
 
 **Try it:**
 - Press `<leader>` and wait: a popup lists the next keys with descriptions

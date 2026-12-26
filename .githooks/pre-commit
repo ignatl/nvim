@@ -1,14 +1,30 @@
 #!/bin/sh
-# Blocks a commit when docs/keymaps.html doesn't match the keymap files
+# Blocks a commit when docs/keymaps.html doesn't match the keymap files, or when the which-key popup test fails
 # Turn on once per clone: git config core.hooksPath .githooks
-git diff --cached --quiet -- lua/config/keymaps.lua lua/plugins/keymaps.lua docs/keymaps.html && exit 0
+is_staged() {
+    ! git diff --cached --quiet -- "$@"
+}
 
 # Check what is being committed, the working tree may have other changes
 staged=$(mktemp -d) || exit 1
 trap 'rm -rf "$staged"' EXIT
-git checkout-index --all --prefix="$staged/" || exit 1
+# Neovim loads its config from $XDG_CONFIG_HOME/nvim
+git checkout-index --all --prefix="$staged/nvim/" || exit 1
 
-if ! (cd "$staged" && nvim -l specs/002-keymap-cheatsheet/check.lua); then
-    echo "Commit blocked: update docs/keymaps.html and stage it" >&2
-    exit 1
+if is_staged lua/config/keymaps.lua lua/plugins/keymaps.lua docs/keymaps.html; then
+    if ! (cd "$staged/nvim" && nvim -l specs/002-keymap-cheatsheet/check.lua); then
+        echo "Commit blocked: update docs/keymaps.html and stage it" >&2
+        exit 1
+    fi
+fi
+
+if is_staged nvim-pack-lock.json lua/plugins/ui.lua tests/key_hints.lua; then
+    # shortcut: runs the installed plugin versions, not the staged lockfile's, until the hook installs its own plugins
+    # The cache is separate because vim.loader would leave files for every temporary path
+    # Without the catch, a syntax error in the test leaves Neovim running and the commit hangs
+    if ! (cd "$staged/nvim" && XDG_CONFIG_HOME="$staged" XDG_CACHE_HOME="$staged/cache" \
+        nvim --headless -i NONE +"try | execute 'luafile tests/key_hints.lua' | catch | echomsg v:exception | cquit | endtry"); then
+        echo "Commit blocked: tests/key_hints.lua failed" >&2
+        exit 1
+    fi
 fi
