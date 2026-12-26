@@ -21,13 +21,17 @@ function M.open_line_commit()
     end
     -- The path at that commit, the file may have been renamed since
     local path = blame.stdout:match("\nfilename ([^\n]+)")
-    require("gitsigns").show(sha .. ":" .. path, { open = "tabnew" }, vim.schedule_wrap(function(err)
-        if err then
-            vim.notify(err, vim.log.levels.ERROR)
-            return
-        end
-        vim.api.nvim_win_set_cursor(0, { tonumber(old_lnum), 0 })
-    end))
+    require("gitsigns").show(
+        sha .. ":" .. path,
+        { open = "tabnew" },
+        vim.schedule_wrap(function(err)
+            if err then
+                vim.notify(err, vim.log.levels.ERROR)
+                return
+            end
+            vim.api.nvim_win_set_cursor(0, { tonumber(old_lnum), 0 })
+        end)
+    )
 end
 
 --- Diff of everything the current branch changed since it left the main branch, uncommitted changes included

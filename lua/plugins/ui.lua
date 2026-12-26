@@ -27,7 +27,10 @@ lualine.setup({
         globalstatus = true,
         refresh = {
             -- The defaults already include cursor moves
-            events = vim.list_extend(lualine.get_config().options.refresh.events, { "RecordingEnter", "RecordingLeave" }),
+            events = vim.list_extend(
+                lualine.get_config().options.refresh.events,
+                { "RecordingEnter", "RecordingLeave" }
+            ),
         },
     },
     sections = {

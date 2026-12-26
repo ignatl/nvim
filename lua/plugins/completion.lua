@@ -32,7 +32,9 @@ require("blink.cmp").setup({
                     -- All open files, the default is only the visible ones
                     get_bufnrs = function()
                         return vim.tbl_filter(function(buf)
-                            return vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted and vim.bo[buf].buftype == ""
+                            return vim.api.nvim_buf_is_loaded(buf)
+                                and vim.bo[buf].buflisted
+                                and vim.bo[buf].buftype == ""
                         end, vim.api.nvim_list_bufs())
                     end,
                 },

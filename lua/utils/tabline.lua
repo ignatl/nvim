@@ -54,7 +54,12 @@ function M.render()
         entries[i] = {
             width = vim.fn.strdisplaywidth(LEFT .. text .. RIGHT),
             text = ("%%#%sSep#%s%%#%s#%s%%#%sSep#%s"):format(
-                group, LEFT, group, (text:gsub("%%", "%%%%")), group, RIGHT
+                group,
+                LEFT,
+                group,
+                (text:gsub("%%", "%%%%")),
+                group,
+                RIGHT
             ),
         }
         if buf == anchor then
