@@ -104,8 +104,3 @@ Left out: `focus_explorer` is turned off, and the plugin defaults `<leader>b` an
 | `e` | terminal | Open the file in the window lazygit was started from |
 | `<Esc>` | terminal | Go back inside lazygit |
 | `q` | terminal | Close lazygit |
-
-## Where spec 001 and the config differ
-
-Spec 001 section 5.1 "Try it" says `]]` jumps between occurrences. The config and section 2.6 use `]w`
-for that, so the page follows them.

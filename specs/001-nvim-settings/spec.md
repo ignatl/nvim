@@ -6,6 +6,7 @@
 
 - Neovim 0.12 or newer.
     - The config relies on built-ins that landed in 0.12: vim.pack, vim.lsp.enable, and the ui2 message UI.
+    - Reloading changed files without a key press (7.2) needs 0.13.
 
 ### 0.2 CLI tools
 
@@ -14,7 +15,7 @@
 |git|`vim.pack` clones plugins with it|
 |tree-sitter CLI + C compiler|nvim-treesitter's main branch builds parsers locally|
 |curl and tar|Parser and blink.cmp binary downloads|
-|Node.js + npm|Mason installs most language servers through npm|
+|Python 3 with pip|Mason installs `basedpyright` from PyPI|
 |ripgrep and fd|Back the text search and the file finder|
 |lazygit and git-delta|The git UI and its diff renderer|
 
@@ -205,7 +206,7 @@ A custom tabline in utils/tabline.lua, with no plugin.
 - Terminals show [Terminal] and empty buffers [No Name], with no icon.
 
 **Try it:**
-- One tab open: no tabline
+- One file open: the tabline shows one entry
 - `:e` three files: three entries appear, the current one is yellow
 - `]b` / `[b`: the yellow entry moves
 - `<leader>bd`: only the visible buffers remain
@@ -387,7 +388,7 @@ The **snacks.nvim** picker.
 - `import os` without using it: a warning appears
 - `x: int = "a"`: a type error appears
 - Import a package installed only in `.venv`: no "could not be resolved" error
-- Put the cursor on a variable used several times: all uses are highlighted, `]]` jumps to the next one
+- Put the cursor on a variable used several times: all uses are highlighted, `]w` jumps to the next one
 
 ### 5.2 Diagnostics look
 
