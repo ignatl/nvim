@@ -1,5 +1,5 @@
 #!/bin/sh
-# Blocks a commit when docs/keymaps.html doesn't match the keymap files, or when the which-key popup test fails
+# Blocks a commit when docs/keymaps.html doesn't match the keymap files, or when the which-key popup or fold test fails
 # Turn on once per clone: git config core.hooksPath .githooks
 is_staged() {
     ! git diff --cached --quiet -- "$@"
@@ -25,6 +25,15 @@ if is_staged nvim-pack-lock.json lua/plugins/ui.lua tests/key_hints.lua; then
     if ! (cd "$staged/nvim" && XDG_CONFIG_HOME="$staged" XDG_CACHE_HOME="$staged/cache" \
         nvim --headless -i NONE +"try | execute 'luafile tests/key_hints.lua' | catch | echomsg v:exception | cquit | endtry"); then
         echo "Commit blocked: tests/key_hints.lua failed" >&2
+        exit 1
+    fi
+fi
+
+if is_staged nvim-pack-lock.json lua/config/options.lua lua/plugins/syntax.lua tests/folds.lua; then
+    # Same setup as for tests/key_hints.lua
+    if ! (cd "$staged/nvim" && XDG_CONFIG_HOME="$staged" XDG_CACHE_HOME="$staged/cache" \
+        nvim --headless -i NONE +"try | execute 'luafile tests/folds.lua' | catch | echomsg v:exception | cquit | endtry"); then
+        echo "Commit blocked: tests/folds.lua failed" >&2
         exit 1
     fi
 fi

@@ -103,6 +103,8 @@ I started by telling the agent where the spec lives:
 - New splits open below and to the right.
 - Folds come from Treesitter, with `foldlevel` 99.
   - Everything starts unfolded, and folds can still be closed by syntax.
+  - Folds are computed right after the file type is set. This avoids "Index out of bounds" errors on edits, a Neovim bug (neovim/neovim#42305). `tests/folds.lua` checks it.
+    - The pre-commit hook runs it when `nvim-pack-lock.json`, `lua/config/options.lua`, `lua/plugins/syntax.lua` or the test itself is staged, and blocks the commit if it fails
 
 **Try it:**
 - `:split`, `:vsplit`
