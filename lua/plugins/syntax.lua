@@ -35,6 +35,15 @@ vim.api.nvim_create_autocmd("FileType", {
             return
         end
         vim.treesitter.start(ev.buf)
+        -- If an edit triggers the first fold computation, folds fail with "Index out of bounds"
+        -- shortcut: works around a Neovim bug, remove when neovim/neovim#42305 is released
+        vim.schedule(function()
+            if vim.api.nvim_buf_is_loaded(ev.buf) then
+                vim.api.nvim_buf_call(ev.buf, function()
+                    vim.treesitter.foldexpr(1)
+                end)
+            end
+        end)
         -- Languages without an indents query keep Neovim's built-in indentation
         if ev.match ~= "python" and vim.treesitter.query.get(parser:lang(), "indents") then
             vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"

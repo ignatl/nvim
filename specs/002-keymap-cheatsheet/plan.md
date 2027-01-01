@@ -75,7 +75,7 @@ check depends on is in data-model.md.
 
 ```text
 .githooks/
-└── pre-commit           # Blocks a commit when the page doesn't match the keymap files or tests/key_hints.lua fails
+└── pre-commit           # Blocks a commit when the page doesn't match the keymap files, or tests/key_hints.lua or tests/folds.lua fails
 docs/
 └── keymaps.html         # The cheatsheet
 ```
